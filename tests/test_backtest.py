@@ -6,7 +6,7 @@ from polymarket_judge.strategies import SimpleValueStrategy
 
 def test_backtest_runner_generates_report() -> None:
     strategy = SimpleValueStrategy(min_edge=0.005, notional_usd=100)
-    judge = JudgeOrchestrator(config=JudgeRoutingConfig(min_trade_confidence=0.5))
+    judge = JudgeOrchestrator(config=JudgeRoutingConfig(min_edge=0.005, min_trade_confidence=0.5))
     runner = BacktestRunner(strategy=strategy, judge=judge, fee_bps=10)
 
     report = runner.run(

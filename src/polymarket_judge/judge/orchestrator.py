@@ -46,7 +46,10 @@ class JudgeOrchestrator:
 
     def evaluate(self, signal: StrategySignal, features: MarketFeatures) -> EnsembleVerdict:
         rule_verdict = self._rule_prefilter(signal, features)
-        if rule_verdict.action in {SignalAction.SKIP, SignalAction.HOLD} and rule_verdict.risk_flags:
+        if (
+            rule_verdict.action in {SignalAction.SKIP, SignalAction.HOLD}
+            and rule_verdict.risk_flags
+        ):
             return self._ensemble(signal, [rule_verdict], used_strong_judge=False)
 
         verdicts = [rule_verdict, self.cheap_judge.judge(signal, features)]
@@ -79,6 +82,7 @@ class JudgeOrchestrator:
             action = SignalAction.HOLD if signal.action != SignalAction.SKIP else SignalAction.SKIP
             confidence = min(confidence, 0.40)
 
+        rationale = "Rule prefilter passed." if not risk_flags else "Rule prefilter blocked trade."
         return JudgeVerdict(
             judge_name="rule_prefilter",
             provider="local",
@@ -87,7 +91,7 @@ class JudgeOrchestrator:
             confidence=confidence,
             edge=signal.expected_edge,
             risk_flags=risk_flags,
-            rationale="Rule prefilter passed." if not risk_flags else "Rule prefilter blocked trade.",
+            rationale=rationale,
         )
 
     def _should_escalate(self, signal: StrategySignal, verdicts: list[JudgeVerdict]) -> bool:

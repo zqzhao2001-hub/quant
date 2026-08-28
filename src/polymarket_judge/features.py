@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from polymarket_judge.schemas import MarketFeatures, OrderBookSnapshot, PolymarketMarket
 
@@ -19,7 +19,7 @@ def build_market_features(
 
     days_to_resolution = None
     if market.end_date:
-        delta = market.end_date - datetime.now(timezone.utc)
+        delta = market.end_date - datetime.now(UTC)
         days_to_resolution = delta.total_seconds() / 86_400
 
     return MarketFeatures(

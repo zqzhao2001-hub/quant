@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from polymarket_judge.schemas import MarketFeatures, StrategySignal
 
-
 SYSTEM_PROMPT = """You are a conservative Polymarket trading judge.
 Return only structured JSON with action, confidence, edge, risk_flags, and rationale.
 Prefer HOLD or SKIP when data is missing, liquidity is weak, or the market resolution is ambiguous.

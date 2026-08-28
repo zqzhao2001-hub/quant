@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -145,7 +145,7 @@ def _parse_datetime(value: Any) -> datetime | None:
         return value
     if isinstance(value, str):
         normalized = value.replace("Z", "+00:00")
-        return datetime.fromisoformat(normalized).astimezone(timezone.utc)
+        return datetime.fromisoformat(normalized).astimezone(UTC)
     return None
 
 

@@ -3,8 +3,8 @@ from polymarket_judge.schemas import (
     JudgeVerdict,
     MarketFeatures,
     PolymarketMarket,
-    SignalAction,
     Side,
+    SignalAction,
     StrategySignal,
 )
 
