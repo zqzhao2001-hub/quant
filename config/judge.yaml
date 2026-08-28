@@ -5,11 +5,13 @@ models:
     api_key_env: OPENAI_API_KEY
     max_usd_per_call: 0.01
   strong:
-    provider: xai
-    model: grok-4
-    api_key_env: XAI_API_KEY
-    base_url: https://api.x.ai/v1
-    max_usd_per_call: 0.08
+    provider: local
+    model: strong-heuristic
+    max_usd_per_call: 0.00
+  cursor_grok_review:
+    provider: cursor
+    model: grok-membership
+    usage: manual_strategy_review_only
   cursor_final_review:
     provider: cursor
     model: fable-5

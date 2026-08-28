@@ -1,46 +1,75 @@
 # Grok Integration
 
-There are two different Grok paths in this project. Keep them separate.
+Current assumption: you have Grok membership through the local Grok web app
+installed with Edge, but you do not have xAI API access.
 
-## Path A: Programmatic Grok judge through xAI API
+That means Grok is a manual or semi-automatic review tool, not an unattended
+backend judge. The code should generate review packets that you paste into the
+local Grok app, then you save useful conclusions back into the repo.
 
-Use this path for unattended batch jobs, backtests, and paper-trading gates.
+## Primary path: local Grok app handoff
 
-Requirements:
+Use this path for medium-volume strategy review.
 
-- `XAI_API_KEY` in `.env`
-- `provider: xai` in `config/judge.yaml`
-- A model name available to your xAI API account
+```python
+from polymarket_judge.review import build_cursor_grok_review_packet
 
-Current config example:
+packet = build_cursor_grok_review_packet(
+    signal=signal,
+    features=features,
+    verdict=ensemble_verdict,
+    backtest_report=backtest_report,
+)
+print(packet)
+```
+
+Workflow:
+
+1. Generate the review packet from Python.
+2. Copy the Markdown packet into the local Grok app.
+3. Ask Grok to return `APPROVE_FOR_RESEARCH`, `REQUEST_CHANGES`, or
+   `REJECT_FOR_TRADING`.
+4. Save important responses under `docs/reviews/` or copy the required changes
+   into issues/tasks.
+5. Use Fable 5 only for the final paper-trading or live-risk gate.
+
+Recommended Grok prompt is already included in the generated packet.
+
+## Current config
+
+```yaml
+models:
+  strong:
+    provider: local
+    model: strong-heuristic
+  cursor_grok_review:
+    provider: cursor
+    model: grok-membership
+    usage: manual_strategy_review_only
+```
+
+The `strong` judge stays local by default so unattended runs do not pretend to
+call Grok. The `cursor_grok_review` entry records that Grok is used through your
+local membership app.
+
+## Optional future path: xAI API
+
+Keep the API interface as a future option only. If you later get an xAI API key,
+you can switch a judge role to:
 
 ```yaml
 models:
   strong:
     provider: xai
-    model: grok-4
+    model: <model-available-to-your-xai-api-account>
     api_key_env: XAI_API_KEY
     base_url: https://api.x.ai/v1
 ```
 
-The code builds this as an OpenAI-compatible chat completions client:
+The factory will then build an OpenAI-compatible chat completions client.
+Without `XAI_API_KEY`, it falls back to a deterministic local heuristic judge.
 
-```python
-from polymarket_judge.judge import build_orchestrator_from_config
-
-judge = build_orchestrator_from_config("config/judge.yaml")
-verdict = judge.evaluate(signal, features)
-```
-
-If `XAI_API_KEY` is missing, the factory falls back to a deterministic local
-heuristic judge so tests and local development still run.
-
-## Path B: Cursor membership Grok review
-
-Use this path for medium-volume research and model-development review inside
-Cursor. This is not a backend API path.
-
-Recommended prompt:
+## Direct prompt for the local app
 
 ```text
 Evaluate this Polymarket strategy and judge pipeline for data leakage,
@@ -51,12 +80,9 @@ overfitting, weak market assumptions, and fragile prompt design. Focus on:
 4. whether the backtest evidence is enough for paper trading.
 ```
 
-Save useful Grok findings as markdown under `docs/reviews/` or as issue notes,
-then use Fable 5 only for the final gate.
-
 ## Practical routing
 
 - Cheap/high-volume: external API or local heuristic.
-- Medium strategy review: Cursor Grok 4.5/4.6 manually in the IDE.
-- Programmatic strong judge: xAI API if you have `XAI_API_KEY`.
+- Medium strategy review: local Grok membership app via review packet.
+- Programmatic Grok judge: disabled unless you later add xAI API access.
 - Final gate: Cursor Fable 5, manual review only.

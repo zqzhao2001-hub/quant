@@ -18,9 +18,11 @@ Expected output:
 - Missing tests.
 - Any risky assumptions in API parsing or schema validation.
 
-## 2. Grok 4.5 / 4.6 strategy pass
+## 2. Local Grok app strategy pass
 
-Use Grok for medium-volume research and first-pass model development:
+Use your Grok membership app for medium-volume research and first-pass model
+development. Generate a review packet from Python, paste it into the local Grok
+app, then save useful findings back into the repo.
 
 ```text
 Evaluate this Polymarket strategy and judge pipeline for data leakage,
@@ -35,9 +37,9 @@ Expected output:
 - Prompt or schema changes that reduce hallucination.
 - Examples of markets where the judge should HOLD or SKIP.
 
-For programmatic Grok calls, use the xAI API path described in
-`docs/grok-integration.md`. Cursor membership Grok access is for IDE review and
-should not be treated as an unattended backend API.
+Use `build_cursor_grok_review_packet` for structured handoff. See
+`docs/grok-integration.md` for the local app workflow and the optional future API
+interface.
 
 ## 3. Fable 5 final gate
 
