@@ -1,0 +1,9 @@
+filters:
+  active_only: true
+  closed_only_for_backtests: true
+  min_liquidity_usd: 5000
+  max_days_to_resolution: 90
+
+resolution:
+  require_resolved_outcome: true
+  skip_ambiguous_markets: true
