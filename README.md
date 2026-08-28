@@ -14,6 +14,7 @@ The project separates production-grade batch calls from Cursor-assisted review:
 3. `src/polymarket_judge/judge/` applies rule filters, LLM judges, and ensemble voting.
 4. `src/polymarket_judge/backtest/` replays historical markets and reports PnL.
 5. `docs/cursor-review-loop.md` defines how to use Cursor free models, Grok, and Fable.
+6. `docs/grok-integration.md` explains the xAI API path versus Cursor membership Grok review.
 
 ## Setup
 
@@ -24,6 +25,10 @@ pip install -e ".[dev]"
 ```
 
 Copy `.env.example` to `.env` and fill only the external API keys you actually use.
+
+To enable programmatic Grok judging, set `XAI_API_KEY` and keep `provider: xai`
+in `config/judge.yaml`. Cursor membership Grok access remains an IDE review path,
+not a backend API substitute.
 
 ## Testing
 

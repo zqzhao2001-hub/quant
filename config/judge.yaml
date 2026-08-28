@@ -2,11 +2,18 @@ models:
   cheap:
     provider: openai
     model: gpt-4.1-mini
+    api_key_env: OPENAI_API_KEY
     max_usd_per_call: 0.01
   strong:
-    provider: anthropic
-    model: claude-sonnet-4
+    provider: xai
+    model: grok-4
+    api_key_env: XAI_API_KEY
+    base_url: https://api.x.ai/v1
     max_usd_per_call: 0.08
+  cursor_final_review:
+    provider: cursor
+    model: fable-5
+    usage: manual_final_gate_only
 
 routing:
   min_liquidity_usd: 5000

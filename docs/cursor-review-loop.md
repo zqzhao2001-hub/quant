@@ -35,6 +35,10 @@ Expected output:
 - Prompt or schema changes that reduce hallucination.
 - Examples of markets where the judge should HOLD or SKIP.
 
+For programmatic Grok calls, use the xAI API path described in
+`docs/grok-integration.md`. Cursor membership Grok access is for IDE review and
+should not be treated as an unattended backend API.
+
 ## 3. Fable 5 final gate
 
 Use Fable sparingly before paper-trading promotion or live-risk changes:
