@@ -35,6 +35,17 @@ Workflow:
 
 Recommended Grok prompt is already included in the generated packet.
 
+Command-line usage:
+
+```bash
+grok-review-packet \
+  --features path/to/features.json \
+  --signal path/to/signal.json \
+  --verdict path/to/verdict.json \
+  --backtest path/to/backtest.json \
+  --output docs/reviews/outbox/market-review.md
+```
+
 ## Current config
 
 ```yaml

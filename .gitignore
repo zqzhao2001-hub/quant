@@ -17,3 +17,8 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Local Grok review artifacts may contain proprietary strategy context.
+docs/reviews/outbox/*.md
+docs/reviews/inbox/*.md
+!docs/reviews/README.md

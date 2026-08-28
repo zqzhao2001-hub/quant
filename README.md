@@ -30,6 +30,9 @@ With Grok membership only, generate review packets and paste them into the local
 Grok app installed through Edge. Programmatic Grok judging stays disabled unless
 you later add xAI API access.
 
+When a strategy needs Grok review, run `grok-review-packet` and paste the
+generated Markdown into the local Grok app.
+
 ## Testing
 
 ```bash
