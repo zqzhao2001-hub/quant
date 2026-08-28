@@ -1,0 +1,32 @@
+models:
+  cheap:
+    provider: openai
+    model: gpt-4.1-mini
+    api_key_env: OPENAI_API_KEY
+    max_usd_per_call: 0.01
+  strong:
+    provider: local
+    model: strong-heuristic
+    max_usd_per_call: 0.00
+  cursor_grok_review:
+    provider: cursor
+    model: grok-membership
+    usage: manual_strategy_review_only
+  cursor_final_review:
+    provider: cursor
+    model: fable-5
+    usage: manual_final_gate_only
+
+routing:
+  min_liquidity_usd: 5000
+  min_edge: 0.03
+  strong_judge_edge_band: 0.04
+  strong_judge_min_notional_usd: 250
+  require_unanimous_for_live: true
+
+ensemble:
+  cheap_weight: 0.35
+  strong_weight: 0.55
+  rule_weight: 0.10
+  min_trade_confidence: 0.70
+  max_risk_flags_for_trade: 1
