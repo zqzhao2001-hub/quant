@@ -1,0 +1,27 @@
+prefilter:
+  min_absolute_edge: 0.03
+  max_market_price: 0.97
+  min_market_price: 0.03
+
+models:
+  cheap_judge:
+    provider: external
+    model: auto-cheap
+    max_daily_calls: 5000
+  strong_judge:
+    provider: xai
+    model: grok-4.6
+    max_daily_calls: 500
+  cursor_research:
+    provider: cursor
+    usage: manual_or_offline_review_only
+    models:
+      - free_models
+      - grok_4_5
+      - grok_4_6
+      - fable_5_final_review
+
+ensemble:
+  require_agreement_for_trade: true
+  disagreement_action: hold
+  final_review_required_for_live: true

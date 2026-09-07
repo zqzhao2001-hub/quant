@@ -16,3 +16,14 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Added for private GitHub sync
+.DS_Store
+.env
+.env.*
+*.env
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.log
